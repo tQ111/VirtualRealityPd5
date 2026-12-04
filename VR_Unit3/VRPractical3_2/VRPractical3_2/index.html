@@ -1,0 +1,48 @@
+<html>
+  <head>
+    <script src="https://aframe.io/releases/1.7.0/aframe.min.js"></script>
+    <script src="script.js"></script>
+    <script src="rocket.js"></script>
+    <script src="snowman.js"></script>
+    <script src="cloud.js"></script>
+  </head>
+    <body >
+      <a-scene >
+        <a-plane src="snow.jpg" repeat="11 11" color="white" position="0 0 -5" rotation="-90 0 0" width="200" height="200"></a-plane>
+        <a-sky src="sky.jpg" color="white"></a-sky>
+
+        <a-entity id="snowlever" position="-2 0 0">
+          <a-box color="#999999" width="0.7" height="0.8" depth="1.5"></a-box>
+          <a-box color="#bababa" width="0.7" height="1" depth="1.5" position="0.7 0 0"></a-box>
+          <a-box color="#bababa" width="0.7" height="1" depth="1.5" position="-0.7 0 0"></a-box>
+          <a-box color="#bababa" width="2.1" height="1" depth="0.4" position="0 0 -0.9"></a-box>
+          <a-box color="#bababa" width="2.1" height="1" depth="0.4" position="0 0 0.9"></a-box>
+
+          <a-entity id="snowhandle" rotation="40 0 0">
+            <a-cylinder color="#87745b" radius="0.2" height="5"></a-cylinder>
+            <a-cylinder color="white" radius="0.25" position="0 2.3 0" height="0.5"></a-cylinder>
+          </a-entity>
+        </a-entity>
+
+        <a-entity id="rocketlever" position="2 0 0">
+          <a-box color="#999999" width="0.7" height="0.8" depth="1.5"></a-box>
+          <a-box color="#bababa" width="0.7" height="1" depth="1.5" position="0.7 0 0"></a-box>
+          <a-box color="#bababa" width="0.7" height="1" depth="1.5" position="-0.7 0 0"></a-box>
+          <a-box color="#bababa" width="2.1" height="1" depth="0.4" position="0 0 -0.9"></a-box>
+          <a-box color="#bababa" width="2.1" height="1" depth="0.4" position="0 0 0.9"></a-box>
+
+          <a-entity id="rockethandle" rotation="40 0 0">
+            <a-cylinder color="#87745b" radius="0.2" height="5"></a-cylinder>
+            <a-cylinder color="red" radius="0.25" position="0 2.3 0" height="0.5"></a-cylinder>
+          </a-entity>
+        </a-entity>
+
+
+        <a-camera position="0 2 5">
+          <a-cursor></a-cursor>
+        </a-camera>
+        
+      </a-scene>
+
+    </body>
+</html>
