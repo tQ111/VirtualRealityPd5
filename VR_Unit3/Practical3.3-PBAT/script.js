@@ -1,10 +1,11 @@
 let rnd = (l,u) => Math.floor(Math.random()*(u-l) + l);
-let scene, snowman, rocket, cloud, smoke;
+let scene, snowman, rocket, cloud, smoke, tree;
 let rockets = [];
 let snowmen = [];
 let clouda = [];
 let cloudb = [];
 let smokes = [];
+let trees = [];
 let time = 0;
 
 window.addEventListener("DOMContentLoaded",function() {
@@ -34,6 +35,22 @@ window.addEventListener("DOMContentLoaded",function() {
       box2.setAttribute("src", "fallout.jpg");
       box2.setAttribute("color", "grey");
       scene.append(box2);
+
+      platform1 = document.createElement("a-box");
+      platform1.setAttribute("position", {x:r*5, y:0, z:c*5});
+      platform1.setAttribute("height", "0.5");
+      platform1.setAttribute("width", "5");
+      platform1.setAttribute("depth", "5");
+      platform1.setAttribute("src", "stonebricks.jpg");
+      scene.append(platform1);
+
+      platform2 = document.createElement("a-box");
+      platform2.setAttribute("position", {x:r*5, y:0, z:c*5});
+      platform2.setAttribute("height", "0.3");
+      platform2.setAttribute("width", "5.4");
+      platform2.setAttribute("depth", "5.4");
+      platform2.setAttribute("color", "gray");
+      scene.append(platform2);
     }
   }
 
@@ -42,7 +59,7 @@ window.addEventListener("DOMContentLoaded",function() {
   snowhandle.dr = -2;
   snowhandle.addEventListener("click", function(){
     snowhandle.activate = true;
-    if(snowhandle.r >= -10){
+    if(snowhandle.r >= -0.5){
       for(let i = 0; i < 25; i++){
         let x = rnd(-25,25);
         let z = rnd(-50,-25);
@@ -59,6 +76,38 @@ window.addEventListener("DOMContentLoaded",function() {
   rockethandle.addEventListener("click", function(){
     rockethandle.activate = true;
   })
+
+  ballhandle = document.querySelector("#ballhandle");
+  ballhandle.r = 40;
+  ballhandle.dr = -2;
+  ballhandle.addEventListener("click", function(){
+    ballhandle.activate = true;
+  })
+
+  for(let i = 0; i < 150; i++){
+    let x = rnd(-100,100);
+    let z = rnd(-100, -50);
+    let tree = new Tree(x,0,z);
+    trees.push(tree);
+  }
+  for(let i = 0; i < 150; i++){
+    let x = rnd(25,100);
+    let z = rnd(-50, 100);
+    let tree = new Tree(x,0,z);
+    trees.push(tree);
+  }
+  for(let i = 0; i < 150; i++){
+    let x = rnd(-100,-25);
+    let z = rnd(-50, 100);
+    let tree = new Tree(x,0,z);
+    trees.push(tree);
+  }
+  for(let i = 0; i < 20; i++){
+    let x = rnd(-25,25);
+    let z = rnd(67, 100);
+    let tree = new Tree(x,0,z);
+    trees.push(tree);
+  }
 
   for(let i = 0; i < 1000; i++){
     let x = rnd(-200,200);
@@ -114,6 +163,16 @@ function loop(){
       rockethandle.setAttribute("rotation", {x:rockethandle.r, y:0, z:0})
     }else{
       rockethandle.dr = 0;
+      }
+  }
+
+  if(ballhandle.activate){
+    ballhandle.r += ballhandle.dr;
+
+    if(ballhandle.r >= -40){
+      ballhandle.setAttribute("rotation", {x:ballhandle.r, y:0, z:0})
+    }else{
+      ballhandle.dr = 0;
       }
   }
     

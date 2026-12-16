@@ -4,8 +4,8 @@ class Smoke{
         this.y = y;
         this.z = z;
         this.dy = 1.5;
-        this.o = 0.4;
-        this.do = 0.002;
+        this.o = 0.2;
+        this.do = 0.001;
         this.s = 1;
         this.ds = 3;
 

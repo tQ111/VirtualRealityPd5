@@ -6,6 +6,7 @@
     <script src="snowman.js"></script>
     <script src="cloud.js"></script>
     <script src="smoke.js"></script>
+    <script src="tree.js"></script>
   </head>
     <body >
       <a-scene >
@@ -38,6 +39,23 @@
           </a-entity>
         </a-entity>
 
+        <a-entity id="balllever" position="6 0 0">
+          <a-box color="#999999" width="0.7" height="0.8" depth="1.5"></a-box>
+          <a-box color="#bababa" width="0.7" height="1" depth="1.5" position="0.7 0 0"></a-box>
+          <a-box color="#bababa" width="0.7" height="1" depth="1.5" position="-0.7 0 0"></a-box>
+          <a-box color="#bababa" width="2.1" height="1" depth="0.4" position="0 0 -0.9"></a-box>
+          <a-box color="#bababa" width="2.1" height="1" depth="0.4" position="0 0 0.9"></a-box>
+
+          <a-entity id="ballhandle" rotation="40 0 0">
+            <a-cylinder color="#87745b" radius="0.2" height="5"></a-cylinder>
+            <a-cylinder color="green" radius="0.25" position="0 2.3 0" height="0.5"></a-cylinder>
+          </a-entity>
+
+          <a-box id="wire" color="#690000" width="4" height="0.2" depth="0.3" position="3 0 0"></a-box>
+          <a-box id="wireout" color="#3d0000" width="4" height="0.15" depth="0.35" position="3 0 0"></a-box>
+        </a-entity>
+
+        <a-box position="0 0 52.5" height="5"></a-box>
 
         <a-camera position="0 2 5">
           <a-cursor></a-cursor>
