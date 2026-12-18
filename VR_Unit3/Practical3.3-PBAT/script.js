@@ -77,12 +77,20 @@ window.addEventListener("DOMContentLoaded",function() {
     rockethandle.activate = true;
   })
 
-  ballhandle = document.querySelector("#ballhandle");
-  ballhandle.r = 40;
-  ballhandle.dr = -2;
-  ballhandle.addEventListener("click", function(){
-    ballhandle.activate = true;
+  particlehandle = document.querySelector("#particlehandle");
+  particlehandle.r = 40;
+  particlehandle.dr = -2;
+  particlehandle.addEventListener("click", function(){
+    particlehandle.activate = true;
   })
+
+  wire = document.querySelector("#wire");
+  wireout = document.querySelector("#wireout");
+  engine1 = document.querySelector("#engine1");
+  engine2 = document.querySelector("#engine2");
+  particle = document.querySelector("#particle");
+  particle.z = 0.75;
+  particle.dz = 0.325;
 
   for(let i = 0; i < 150; i++){
     let x = rnd(-100,100);
@@ -166,15 +174,41 @@ function loop(){
       }
   }
 
-  if(ballhandle.activate){
-    ballhandle.r += ballhandle.dr;
-
-    if(ballhandle.r >= -40){
-      ballhandle.setAttribute("rotation", {x:ballhandle.r, y:0, z:0})
+  if(particlehandle.activate){
+    particlehandle.r += particlehandle.dr;
+    wire.setAttribute("color", "#00ff32");
+    wireout.setAttribute("color", "#00b31e")
+    
+    if(particlehandle.r >= -40){
+      particlehandle.setAttribute("rotation", {x:particlehandle.r, y:0, z:0})
     }else{
-      ballhandle.dr = 0;
+      particlehandle.dr = 0;
+      engine1.setAttribute("color", "#00ff32");
+      engine1.activate = true;
       }
+
+      if(engine1.activate){
+        if(distance(engine1, particle) < 0){
+          particle.object3D.position.z += this.dz;
+        }
+        if(distance(engine2, particle) < 0){
+          particle.object3D.position.z -= this.dz;
+        }
+      }
+
   }
     
   window.requestAnimationFrame(loop);
+}
+
+function distance(obj1,obj2){
+  let x1 = obj1.object3D.position.x;
+  let y1 = obj1.object3D.position.y;
+  let z1 = obj1.object3D.position.z;
+  let x2 = obj2.object3D.position.x;
+  let y2 = obj2.object3D.position.y;
+  let z2 = obj2.object3D.position.z;
+
+  let d = Math.sqrt(Math.pow(x1-x2,2) + Math.pow(y1-y2,2) + Math.pow(z1-z2,2));
+  return d;
 }
