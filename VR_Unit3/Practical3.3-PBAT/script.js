@@ -87,10 +87,12 @@ window.addEventListener("DOMContentLoaded",function() {
   wire = document.querySelector("#wire");
   wireout = document.querySelector("#wireout");
   engine1 = document.querySelector("#engine1");
+  engine1c = document.querySelector("#engine1c");
   engine2 = document.querySelector("#engine2");
+  engine2c = document.querySelector("#engine2c");
   particle = document.querySelector("#particle");
   particle.z = 0.75;
-  particle.dz = 0.325;
+  particle.dz = 0.025;
 
   for(let i = 0; i < 150; i++){
     let x = rnd(-100,100);
@@ -184,15 +186,30 @@ function loop(){
     }else{
       particlehandle.dr = 0;
       engine1.setAttribute("color", "#00ff32");
+      engine1c.setAttribute("color", "#00ff32");
       engine1.activate = true;
       }
 
       if(engine1.activate){
-        if(distance(engine1, particle) < 0){
-          particle.object3D.position.z += this.dz;
+        particle.object3D.position.z += particle.dz;
+        if(distance(engine1, particle) < 0.7){
+          let r = rnd(0,255);
+          let g = rnd(0,255);
+          let b = rnd(0,255);
+          particle.dz *= -1.1;
+          particle.setAttribute("color", `rgb(${r}, ${g}, ${b})`);
         }
-        if(distance(engine2, particle) < 0){
-          particle.object3D.position.z -= this.dz;
+        if(distance(engine2, particle) < 0.7){
+          let r = rnd(0,255);
+          let g = rnd(0,255);
+          let b = rnd(0,255);
+          particle.dz *= -1.1;
+          particle.setAttribute("color", `rgb(${r}, ${g}, ${b})`);
+          engine2.setAttribute("color", "#00ff32");
+          engine2c.setAttribute("color", "#00ff32");
+        }
+        if(Math.abs(particle.dz) >= 1.5){
+          particle.setAttribute("opacity", "0");
         }
       }
 
