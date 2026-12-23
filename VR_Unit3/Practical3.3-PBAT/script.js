@@ -1,15 +1,18 @@
 let rnd = (l,u) => Math.floor(Math.random()*(u-l) + l);
-let scene, snowman, rocket, cloud, smoke, tree;
+let scene, snowman, rocket, cloud, smoke, tree, coin, camera;
 let rockets = [];
 let snowmen = [];
 let clouda = [];
 let cloudb = [];
 let smokes = [];
 let trees = [];
+let coins = [];
 let time = 0;
+let collected = 0;
 
 window.addEventListener("DOMContentLoaded",function() {
   scene = document.querySelector("a-scene");
+  camera = document.querySelector("a-camera");
 
 
   for(let r = -4; r < 5; r++){
@@ -91,8 +94,15 @@ window.addEventListener("DOMContentLoaded",function() {
   engine2 = document.querySelector("#engine2");
   engine2c = document.querySelector("#engine2c");
   particle = document.querySelector("#particle");
-  particle.z = 0.75;
   particle.dz = 0.025;
+  particle.dy = 2;
+
+  for(let i = 0; i < 100; i++){
+    let x = rnd(-100,100);
+    let z = rnd(-100, 100);
+    let coin = new Coin(x,1,z);
+    coins.push(coin);
+  }
 
   for(let i = 0; i < 150; i++){
     let x = rnd(-100,100);
@@ -139,6 +149,16 @@ window.addEventListener("DOMContentLoaded",function() {
   })
 
 function loop(){
+
+  for(let coin of coins){
+    coin.float();
+    if(distance(camera,coin.obj) < 1){
+      collected += 1;
+      console.log(collected);
+      console.log(camera.object3D.position);
+    }
+  }
+
   for(let cloud of clouda){
     cloud.move();
   }
@@ -209,7 +229,9 @@ function loop(){
           engine2c.setAttribute("color", "#00ff32");
         }
         if(Math.abs(particle.dz) >= 1.5){
-          particle.setAttribute("opacity", "0");
+          particle.dz *= -1;
+          particle.object3D.position.z = 3.5;
+          particle.object3D.position.y += particle.dy;
         }
       }
 
